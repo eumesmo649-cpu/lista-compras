@@ -1,0 +1,23 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter Variable', Inter, Helvetica, Arial, sans-serif;
+}
+
+html {
+  /* Texto um pouco maior que o padrão, para leitura fácil */
+  font-size: 18px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: #f4f5f2;
+  color: #1b1f1d;
+  min-height: 100dvh;
+  -webkit-text-size-adjust: 100%;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
