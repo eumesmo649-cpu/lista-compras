@@ -4,6 +4,7 @@ const base =
   'flex w-full items-center justify-center rounded-2xl px-4 text-center font-bold transition active:scale-[0.99] focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-blue-500';
 
 export const btnGreen = `${base} min-h-16 bg-green-700 text-xl text-white active:bg-green-800`;
+export const btnDark = `${base} min-h-16 bg-stone-800 text-xl text-white active:bg-stone-900`;
 export const btnBlue = `${base} min-h-16 bg-blue-700 text-xl text-white active:bg-blue-800`;
 export const btnOutline = `${base} min-h-14 border-2 border-stone-400 bg-white text-lg text-stone-800 active:bg-stone-100`;
 export const btnDanger = `${base} min-h-14 bg-red-700 text-lg text-white active:bg-red-800`;

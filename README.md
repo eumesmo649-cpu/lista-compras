@@ -49,6 +49,7 @@ npm run preview
 ## Como funciona
 
 - Os produtos novos aparecem no topo da lista; no Excel saem na ordem em que foram digitados.
+- **Gerar lista para imprimir** cria um PDF (folha A4, 2 colunas, com um quadradinho ao lado de cada produto para riscar na hora da compra). Depois é só abrir o arquivo baixado e imprimir.
 - **Nova compra do mês** guarda a lista atual em **Compras anteriores** (onde dá para ver e gerar o Excel de novo) e começa uma lista vazia.
 - A quantidade é sempre texto, exatamente como digitada (ex.: `20 unidades`).
 
@@ -60,6 +61,7 @@ npm run preview
 | `src/History.tsx` | Tela “Compras anteriores” |
 | `src/db.ts` | Salvamento no aparelho (IndexedDB) |
 | `src/excel.ts` | Geração do arquivo .xlsx (SheetJS) |
+| `src/pdf.ts` | Geração da lista em PDF de 2 colunas para imprimir (jsPDF) |
 | `src/Modal.tsx`, `src/ui.ts` | Janelas de confirmação e estilos dos botões |
 | `src/main.tsx`, `src/index.css` | Início do app e estilos globais (Tailwind, fonte Inter) |
 | `vite.config.ts` | Configuração do Vite e do PWA (manifest e service worker) |

@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { addItem, deleteItem, loadItems, startNewPurchase, updateItem, type Item } from './db';
 import { exportToExcel } from './excel';
+import { exportToPdf } from './pdf';
 import History from './History';
 import Modal from './Modal';
-import { btnBlue, btnDanger, btnGreen, btnLink, btnOutline, input } from './ui';
+import { btnBlue, btnDanger, btnDark, btnGreen, btnLink, btnOutline, input } from './ui';
 
 type Dialog = null | { kind: 'edit'; item: Item } | { kind: 'delete'; item: Item } | { kind: 'new' };
 type Toast = { text: string; error: boolean } | null;
@@ -220,6 +221,19 @@ export default function App() {
     }
   }
 
+  async function handleListPdf() {
+    if (items.length === 0) {
+      notify('Adicione produtos antes de gerar a lista.', true);
+      return;
+    }
+    try {
+      await exportToPdf(items);
+      notify('Lista pronta! Abra o arquivo para imprimir.');
+    } catch {
+      notify('Não foi possível gerar a lista. Tente de novo.', true);
+    }
+  }
+
   function askNewPurchase() {
     if (items.length === 0) {
       notify('A lista já está vazia.');
@@ -371,6 +385,9 @@ export default function App() {
         <div className="mt-7 space-y-3">
           <button type="button" className={btnBlue} onClick={handleExport}>
             GERAR ARQUIVO EXCEL
+          </button>
+          <button type="button" className={btnDark} onClick={handleListPdf}>
+            GERAR LISTA PARA IMPRIMIR
           </button>
           <button type="button" className={btnOutline} onClick={askNewPurchase}>
             NOVA COMPRA DO MÊS

@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { deletePurchase, loadHistory, type Purchase } from './db';
 import { exportToExcel } from './excel';
+import { exportToPdf } from './pdf';
 import Modal from './Modal';
-import { btnBlue, btnDanger, btnOutline, btnLink } from './ui';
+import { btnBlue, btnDanger, btnDark, btnOutline, btnLink } from './ui';
 
 const longDate = (ms: number) =>
   new Date(ms).toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
@@ -36,6 +37,15 @@ export default function History({
       notify('Lista exportada com sucesso!');
     } catch {
       notify('Não foi possível gerar o arquivo. Tente de novo.', true);
+    }
+  }
+
+  async function listAgain(p: Purchase) {
+    try {
+      await exportToPdf(p.items, new Date(p.date));
+      notify('Lista pronta! Abra o arquivo para imprimir.');
+    } catch {
+      notify('Não foi possível gerar a lista. Tente de novo.', true);
     }
   }
 
@@ -105,6 +115,9 @@ export default function History({
           <div className="mt-6 space-y-3">
             <button type="button" className={btnBlue} onClick={() => exportAgain(open)}>
               GERAR ARQUIVO EXCEL
+            </button>
+            <button type="button" className={btnDark} onClick={() => listAgain(open)}>
+              GERAR LISTA PARA IMPRIMIR
             </button>
             <button type="button" className={btnLink} onClick={() => setConfirmDelete(true)}>
               Apagar esta compra
